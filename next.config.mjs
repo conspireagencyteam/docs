@@ -72,6 +72,8 @@ const config = {
         { source: "/docs/:path*.md", destination: "/llms.mdx/docs/:path*" },
         { source: "/docs", has: wantsMarkdown, destination: "/llms.mdx/docs" },
         { source: "/docs/:path*", has: wantsMarkdown, destination: "/llms.mdx/docs/:path*" },
+        // Articles, the same way (app/llms.mdx/articles).
+        { source: "/articles/:slug.md", destination: "/llms.mdx/articles/:slug" },
       ],
     };
   },

@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import path from "node:path";
-import { defineConfig, defineDocs } from "fumadocs-mdx/config";
+import { defineConfig, defineDocs, frontmatterSchema } from "fumadocs-mdx/config";
+import { z } from "zod";
 import type { Nodes, Parents } from "mdast";
 import type { MdxJsxFlowElement, MdxJsxTextElement } from "mdast-util-mdx";
 import type { Info, State } from "mdast-util-to-markdown";
@@ -125,6 +126,31 @@ export const docs = defineDocs({
       },
     },
     lastModified: async (filePath) => (await loadGitDates()).get(path.resolve(filePath)) ?? null,
+  },
+});
+
+/**
+ * Articles at getbonde.com/articles: comparisons, roundups and plain answers
+ * to the questions merchants ask about subscriptions and bundles. Written by
+ * the Apps agent's daily growth run (wireframes .claude/skills/apps-growth).
+ * Every fact about another app is copied from that app's own listing or
+ * pricing page on the day in `checked`, with a link.
+ */
+export const articles = defineDocs({
+  dir: "content/articles",
+  docs: {
+    schema: frontmatterSchema.extend({
+      /** First published, YYYY-MM-DD. */
+      date: z.string(),
+      /** Day the facts about other apps were read from their own pages, YYYY-MM-DD. */
+      checked: z.string().optional(),
+    }),
+    postprocess: {
+      includeProcessedMarkdown: {
+        headingIds: false,
+        stringify: stringifyComponent,
+      },
+    },
   },
 });
 
