@@ -9,6 +9,8 @@
  * importer actually does (see /docs/subscriptions/migrating).
  */
 
+import { METERED_PLANS, OVERAGE_CENTS, TRIAL_DAYS } from "@/lib/plans";
+
 export const PRICES_CHECKED = "2026-11-05";
 export const PRICES_CHECKED_LABEL = "5 November 2026";
 
@@ -38,12 +40,17 @@ export interface Competitor {
   faqs: { q: string; a: string }[];
 }
 
-export const BONDE_PLAN: PlanRow = {
-  name: "Bonde Pro",
-  price: "$15 / month",
+const count = (n: number) => n.toLocaleString("en-US");
+
+/** Bonde's own rows in each plan table, from lib/plans.ts. */
+export const BONDE_PLANS: PlanRow[] = METERED_PLANS.map((p, i) => ({
+  name: `Bonde ${p.name}`,
+  price: `$${p.price} / month`,
   fees: "None",
-  note: "14-day free trial. Subscriptions, loyalty, referrals, bundles and upsells included.",
-};
+  note:
+    `${count(p.included)} active subscriptions included, then ${OVERAGE_CENTS} cents for each extra one.` +
+    (i === 0 ? ` ${TRIAL_DAYS}-day free trial. Loyalty, referrals, bundles and upsells included on every plan.` : ""),
+}));
 
 const round = (n: number) => Math.round(n * 100) / 100;
 
@@ -52,7 +59,7 @@ export const COMPETITORS: Competitor[] = [
     slug: "recharge",
     name: "Recharge",
     source: "https://apps.shopify.com/subscription-payments",
-    tagline: "Recharge takes a cut of every renewal. Bonde charges $15 a month, however many subscribers you have.",
+    tagline: "Recharge takes a cut of every renewal. Bonde starts at $15 a month and never takes a percentage of your sales.",
     plans: [
       { name: "Starter", price: "$149 / month", fees: "1.50% + 20¢ per transaction", note: "60-day free trial" },
       {
@@ -97,7 +104,7 @@ export const COMPETITORS: Competitor[] = [
     slug: "skio",
     name: "Skio",
     source: "https://apps.shopify.com/skio",
-    tagline: "Skio starts at $599 a month plus 1.25% + 20¢ per transaction. Bonde is $15 a month with no transaction fees.",
+    tagline: "Skio starts at $599 a month plus 1.25% + 20¢ per transaction. Bonde starts at $15 a month with no transaction fees.",
     plans: [
       {
         name: "Scale",
@@ -115,7 +122,7 @@ export const COMPETITORS: Competitor[] = [
       "Cancel or pause billing in Skio, or uninstall it, before Bonde's first renewal date.",
     ],
     honest: [
-      "Skio is built for high-volume brands and comes with a dedicated success manager, automated lifecycle journeys and a long list of integrations. Bonde is a self-serve app.",
+      "Skio is built for high-volume brands and comes with a dedicated success manager, automated lifecycle journeys and a long list of integrations. Bonde's Pro and Growth plans are self-serve; a named contact and a migration run by our team come with Scale.",
     ],
     faqs: [
       {
@@ -132,7 +139,7 @@ export const COMPETITORS: Competitor[] = [
     slug: "appstle",
     name: "Appstle",
     source: "https://apps.shopify.com/subscriptions-by-appstle",
-    tagline: "Appstle has no transaction fees but prices by subscription revenue. Bonde is $15 a month with no revenue caps.",
+    tagline: "Appstle has no transaction fees and prices by subscription revenue. Bonde has none either and prices by active subscriptions, from $15 a month.",
     plans: [
       { name: "Free", price: "$0", fees: "None", note: "Up to $500 a month in subscription revenue" },
       { name: "Starter", price: "$10 / month", fees: "None", note: "Up to $5,000 a month" },
@@ -156,12 +163,13 @@ export const COMPETITORS: Competitor[] = [
     ],
     honest: [
       "If your subscription revenue is under $5,000 a month, Appstle's Free and $10 plans cost less than Bonde.",
-      "Above $5,000 a month Bonde costs less, and its price does not change with your subscription revenue. Loyalty, bundles and upsells are included.",
+      "Above $5,000 a month it depends on your order value. Appstle prices by revenue and Bonde by the number of active subscriptions, so a store with small, frequent orders can pay less on Appstle. Run your own numbers in the calculator.",
+      "Bonde's paid plans include loyalty, referrals, bundles and upsells.",
     ],
     faqs: [
       {
         q: "Appstle has no transaction fees either. Why switch?",
-        a: "Appstle's price goes up with your subscription revenue: $30 a month above $5,000, $100 above $15,000, and custom pricing above $100,000. Bonde stays $15 a month at any size.",
+        a: "The two price differently. Appstle goes by subscription revenue: $30 a month above $5,000, $100 above $15,000, and custom pricing above $100,000. Bonde goes by active subscriptions: $15 a month includes 500, $99 includes 2,500 and $399 includes 10,000, with 5 cents for each extra one. Which costs less depends on your order value, so run your numbers in the calculator. Bonde's paid plans also include loyalty, referrals, bundles and upsells.",
       },
       {
         q: "Will subscribers have to re-enter their card?",

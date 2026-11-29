@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FEATURES, getFeature } from "@/lib/features";
 import { site } from "@/lib/site";
+import { OVERAGE_CENTS, planLine } from "@/lib/plans";
 import { LivePage } from "@/components/marketing/LiveSection";
 import Pricing from "@/components/marketing/Pricing";
 
@@ -23,11 +24,11 @@ export async function generateMetadata(props: { params: Promise<{ feature: strin
 }
 
 const PRICING_LEAD: Record<string, string> = {
-  bundles: "Every bundle type is on the free plan — unlimited bundles, unlimited products, no revenue cap. Pro adds the retention modules for one flat price.",
-  subscriptions: `Subscriptions are part of Bonde Pro: $${site.proPrice} a month flat, no per-order percentage, however many subscribers you have.`,
-  upsells: "Upsells on every surface are on the free plan — no session caps, no revenue caps. Pro adds subscriptions, loyalty and the rest for one flat price.",
-  loyalty: `Loyalty and referrals are part of Bonde Pro: $${site.proPrice} a month flat, unlimited members, B2B and DTC included.`,
-  tracking: "Branded tracking pages are on the free plan — unlimited tracked orders. Delivery-update emails come with Pro, for one flat price.",
+  bundles: "Every bundle type is on the free plan: unlimited bundles and unlimited products, with no revenue cap. Paid plans add subscriptions, loyalty and referrals.",
+  subscriptions: `Subscriptions start on Bonde Pro: ${planLine("pro")}, ${OVERAGE_CENTS} cents for each extra one, and no percentage of your orders at any size.`,
+  upsells: "Upsells on every surface are on the free plan, with no session caps and no revenue caps. Paid plans add subscriptions, loyalty and referrals.",
+  loyalty: `Loyalty and referrals come with every paid plan, from $${site.proPrice} a month, with unlimited members and B2B and DTC included.`,
+  tracking: "Branded tracking pages are on the free plan, with unlimited tracked orders. Delivery-update emails come with every paid plan.",
 };
 
 /**

@@ -69,7 +69,7 @@ export default function Footer() {
 
         <div className="bonde-footer__divider" aria-hidden="true" />
         <p className="bonde-footer__disclaimer">
-          Results vary by store, catalog, traffic and execution. Pro is $15 per 30 days, billed through Shopify; no transaction fees, no revenue caps.
+          Results vary by store, catalog, traffic and execution. Paid plans start at $15 per 30 days, billed through Shopify, with 500 active subscriptions included and 5 cents for each extra one. No transaction fees.
         </p>
         <div className="bonde-footer__bottom">
           <p>© {new Date().getFullYear()} Bonde®. BONDE is a registered trademark of Conspire LLC.</p>

@@ -1,21 +1,7 @@
 import { site } from "@/lib/site";
+import { OVERAGE_CENTS, PLANS, TRIAL_DAYS, type BondePlan } from "@/lib/plans";
 
-const FREE = [
-  "Unlimited bundles: fixed packs, mix-and-match, build-a-box",
-  "Upsells on product pages, in the cart, at checkout and post-purchase",
-  "Free gift with purchase, by cart value or products",
-  "Branded order tracking pages with shop-again offers",
-  "No usage fees, no order limits, no revenue caps",
-];
-
-const PRO = [
-  "Everything in Free",
-  "Subscriptions with a customer portal, journeys and intro pricing, cancel-save offers, dunning and bulk tools",
-  "Loyalty and referrals paid in Shopify store credit",
-  "Delivery-update emails from your tracking page",
-  "Klaviyo sync and merchandising rules",
-  "Flat monthly price. No percentage of orders, ever.",
-];
+const count = (n: number) => n.toLocaleString("en-US");
 
 function Check() {
   return (
@@ -38,12 +24,63 @@ function Arrow() {
   );
 }
 
+const BADGE: Record<BondePlan["key"], string> = {
+  free: "Free forever",
+  pro: `${TRIAL_DAYS}-day free trial`,
+  growth: `${TRIAL_DAYS}-day free trial`,
+  scale: `${TRIAL_DAYS}-day free trial`,
+  enterprise: "By agreement",
+};
+
+const CTA: Record<BondePlan["key"], string> = {
+  free: "INSTALL FREE",
+  pro: "START PRO TRIAL",
+  growth: "START GROWTH TRIAL",
+  scale: "START SCALE TRIAL",
+  enterprise: "TALK TO US",
+};
+
+function PlanCard({ p }: { p: BondePlan }) {
+  const featured = p.key === "growth";
+  return (
+    <article className={`bonde-bplan${featured ? " is-featured" : ""}`}>
+      <span className="bonde-bplan__badge">{BADGE[p.key]}</span>
+      <h3 className="bonde-bplan__name">{p.name}</h3>
+      <div className="bonde-bplan__price">
+        <span className="bonde-bplan__amount">{`$${p.price}`}</span>
+        <span className="bonde-bplan__suffix">/ month</span>
+      </div>
+      <p className="bonde-bplan__summary">{p.summary}</p>
+      <hr className="bonde-bplan__rule" aria-hidden="true" />
+      <ul className="bonde-bplan__list">
+        {p.features.map((i) => (
+          <li key={i}>
+            <Check />
+            {i}
+          </li>
+        ))}
+      </ul>
+      <a
+        href={site.appStoreUrl}
+        className={`bonde-btn bonde-bplan__cta ${featured ? "bonde-btn--primary" : "bonde-btn--ghost"}`}
+        target="_blank"
+        rel="noopener"
+      >
+        {CTA[p.key]}
+        <Arrow />
+      </a>
+    </article>
+  );
+}
+
 /**
- * Shared Free / Pro pricing block, styled with the live theme's
- * `.bonde-bpricing` / `.bonde-bplan` classes. Replaces the per-page
- * Starter / Growth $49 / Plus sections the Shopify store carried.
+ * The pricing section used on the home page and every feature page: the four
+ * plans a store picks by itself, then Enterprise as a line of its own. Plan
+ * facts come from lib/plans.ts.
  */
 export default function Pricing({ lead }: { lead?: string }) {
+  const cards = PLANS.filter((p) => p.key !== "enterprise");
+  const enterprise = PLANS.find((p) => p.key === "enterprise")!;
   return (
     <div className="bonde-section-wrapper" id="pricing">
       <section className="bonde-section color-scheme-1 bonde-bpricing">
@@ -52,58 +89,31 @@ export default function Pricing({ lead }: { lead?: string }) {
             <span className="bonde-eyebrow bonde-bpricing__eyebrow">
               <span className="bonde-eyebrow__slash">//</span>PRICING
             </span>
-            <h2 className="bonde-h2 bonde-bpricing__title">Free to start. One flat price for everything.</h2>
+            <h2 className="bonde-h2 bonde-bpricing__title">Free to start. Priced by size, never by sales.</h2>
             <p className="bonde-body bonde-bpricing__body">
               {lead ??
-                "No usage fees, no percentage of your orders, no limits on bundles or revenue. Bonde stays cheap because the tools that grow your store shouldn't take a cut of it."}
+                "Every paid plan has every feature. You pick a plan by how many active subscriptions you have and how much of the work you want us to do. Bonde never takes a percentage of your orders."}
             </p>
           </div>
-          <div className="bonde-bpricing__grid bonde-bpricing__grid--two">
-            <article className="bonde-bplan">
-              <span className="bonde-bplan__badge">Free forever</span>
-              <h3 className="bonde-bplan__name">Free</h3>
-              <div className="bonde-bplan__price">
-                <span className="bonde-bplan__amount">$0</span>
-                <span className="bonde-bplan__suffix">/ month</span>
-              </div>
-              <hr className="bonde-bplan__rule" aria-hidden="true" />
-              <ul className="bonde-bplan__list">
-                {FREE.map((i) => (
-                  <li key={i}>
-                    <Check />
-                    {i}
-                  </li>
-                ))}
-              </ul>
-              <a href={site.appStoreUrl} className="bonde-btn bonde-bplan__cta bonde-btn--ghost" target="_blank" rel="noopener">
-                INSTALL FREE
-                <Arrow />
-              </a>
-            </article>
-            <article className="bonde-bplan is-featured">
-              <span className="bonde-bplan__badge">14-day free trial</span>
-              <h3 className="bonde-bplan__name">Pro</h3>
-              <div className="bonde-bplan__price">
-                <span className="bonde-bplan__amount">${site.proPrice}</span>
-                <span className="bonde-bplan__suffix">/ month</span>
-              </div>
-              <hr className="bonde-bplan__rule" aria-hidden="true" />
-              <ul className="bonde-bplan__list">
-                {PRO.map((i) => (
-                  <li key={i}>
-                    <Check />
-                    {i}
-                  </li>
-                ))}
-              </ul>
-              <a href={site.appStoreUrl} className="bonde-btn bonde-bplan__cta bonde-btn--primary" target="_blank" rel="noopener">
-                START PRO TRIAL
-                <Arrow />
-              </a>
-            </article>
+          <div className="bonde-bpricing__grid bonde-bpricing__grid--four">
+            {cards.map((p) => (
+              <PlanCard key={p.key} p={p} />
+            ))}
+          </div>
+          <div className="bonde-bpricing__enterprise">
+            <div>
+              <h3 className="bonde-bplan__name">{enterprise.name}</h3>
+              <p className="bonde-bplan__summary">
+                {`More than ${count(10000)} active subscriptions, or a migration with special requirements? ${enterprise.features.slice(1).join(". ")}.`}
+              </p>
+            </div>
+            <a href="/contact" className="bonde-btn bonde-bplan__cta bonde-btn--ghost">
+              {CTA.enterprise}
+              <Arrow />
+            </a>
           </div>
           <p className="bonde-bpricing__note">
-            Billed through Shopify every 30 days in USD. Free for partners and developers on development stores. Cancel anytime from your Shopify admin.
+            {`Past your plan's allowance, each extra active subscription is ${OVERAGE_CENTS} cents a month, and nothing is paused when you grow past it. Billed through Shopify every 30 days in USD. Free for partners and developers on development stores. Cancel anytime from your Shopify admin.`}
           </p>
         </div>
       </section>

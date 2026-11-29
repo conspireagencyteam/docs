@@ -82,7 +82,7 @@ export default async function ComparePage(props: { params: Promise<{ competitor:
       <Faq items={c.faqs} />
       <FinalCta
         title={`Bring your ${c.name} subscribers with you.`}
-        text={`Bonde Pro is $${site.proPrice} a month with no transaction fees, a 14-day free trial, and loyalty, bundles and upsells included.`}
+        text={`Bonde starts at $${site.proPrice} a month with no transaction fees and a 14-day free trial. Loyalty, bundles and upsells are included on every paid plan.`}
       />
     </>
   );

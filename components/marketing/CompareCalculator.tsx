@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { COMPETITORS, PRICES_CHECKED_LABEL } from "@/lib/compare";
-import { site } from "@/lib/site";
+import { cheapestPlan } from "@/lib/plans";
 
 // Whole dollars unless the amount is under $100 and has cents, so the Bonde
 // row reads $15 beside $389 rather than $15.00.
@@ -27,6 +27,8 @@ export default function CompareCalculator({ only }: { only?: string }) {
   const s = Math.max(0, Math.floor(Number(subs) || 0));
   const a = Math.max(0, Number(aov) || 0);
   const rows = COMPETITORS.filter((c) => !only || c.slug === only).map((c) => ({ name: c.name, r: c.monthlyCost(s, a) }));
+  // Bonde's price follows the number of active subscriptions, never the order value.
+  const bonde = cheapestPlan(s);
 
   return (
     <div className="bx-calc">
@@ -58,8 +60,8 @@ export default function CompareCalculator({ only }: { only?: string }) {
           ))}
           <tr className="bx-table__bonde">
             <th scope="row">Bonde</th>
-            <td>Pro</td>
-            <td>{money(site.proPrice)}</td>
+            <td>{bonde.plan.name}</td>
+            <td>{money(bonde.cost)}</td>
           </tr>
         </tbody>
       </table>
