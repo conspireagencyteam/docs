@@ -1,5 +1,6 @@
 import { source } from "@/lib/source";
 import { site } from "@/lib/site";
+import { articlesNewestFirst } from "@/lib/articles";
 
 type DocsPage = NonNullable<ReturnType<typeof source.getPage>>;
 
@@ -75,6 +76,15 @@ export function llmsIndex(): string {
     `- [${site.name} on the Shopify App Store](${site.appStoreUrl}): install the app`,
     `- [Website](${site.url}): features and pricing`,
   ];
+  const articleList = articlesNewestFirst();
+  if (articleList.length) {
+    out.push("", "## Articles", "");
+    for (const a of articleList) {
+      const link = `[${escapeLinkText(a.data.title)}](${absoluteUrl(`${a.url}.md`)})`;
+      const description = a.data.description?.trim();
+      out.push(description ? `- ${link}: ${description}` : `- ${link}`);
+    }
+  }
   for (const section of docsSections()) {
     out.push("", `## ${section.title}`, "");
     for (const page of section.pages) {
