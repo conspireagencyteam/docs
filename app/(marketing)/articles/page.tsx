@@ -56,8 +56,8 @@ export default function ArticlesIndex() {
       </Section>
 
       <FinalCta
-        title="One price, however many subscribers you have."
-        text={`Bonde Pro is $${site.proPrice} a month with no transaction fees and a 14-day free trial.`}
+        title="Priced by size, never by sales."
+        text={`Bonde starts at $${site.proPrice} a month with 500 active subscriptions included, no transaction fees and a 14-day free trial.`}
       />
     </>
   );

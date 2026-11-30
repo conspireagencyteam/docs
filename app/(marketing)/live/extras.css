@@ -8,6 +8,23 @@
 .bonde-bpricing__note { margin-top: 24px; text-align: center; font-size: 14px; color: rgba(var(--color-foreground-rgb, 34 34 34), 0.6); }
 @media (max-width: 800px) { .bonde-bpricing__grid--two { grid-template-columns: 1fr; } }
 
+/* The plan ladder: four cards, then Enterprise as one line beneath them. */
+.bonde-bpricing__grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.bonde-bpricing__grid--four .bonde-bplan { padding: 28px 24px; gap: 16px; }
+.bonde-bpricing__grid--four .bonde-bplan__amount { font-size: clamp(36px, 3.4vw, 48px); }
+.bonde-bpricing__grid--four .bonde-bplan__list { font-size: 15px; gap: 10px; }
+.bonde-bpricing__grid--four .bonde-btn { font-size: 15px; padding: 14px 16px; justify-content: space-between; }
+.bonde-bplan__summary { margin: 0; font-size: 15px; line-height: 1.45; opacity: 0.8; }
+.bonde-bpricing__enterprise { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 28px; border-radius: 16px; border: 1px solid rgba(0, 0, 0, 0.06); background: var(--bonde-cream); color: var(--bonde-ink); }
+.bonde-bpricing__enterprise .bonde-bplan__summary { margin-top: 6px; max-width: 720px; }
+.bonde-bpricing__enterprise .bonde-btn { flex: none; }
+.bonde-bpricing .bonde-bpricing__enterprise + .bonde-bpricing__note { margin-top: 28px; }
+@media (max-width: 1180px) { .bonde-bpricing__grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .bonde-bpricing__grid--four { grid-template-columns: 1fr; }
+  .bonde-bpricing__enterprise { flex-direction: column; align-items: flex-start; }
+}
+
 /* Long-form pages (privacy, accessibility) */
 .bx-page { padding-block: 64px 96px; }
 .bx-prose { max-width: 760px; display: flex; flex-direction: column; gap: 16px; font-size: 16px; line-height: 1.6; color: rgba(34, 34, 34, 0.85); }
@@ -52,6 +69,8 @@
 /* Home hero video: poster card under the headline, replaced by the YouTube player on click */
 .bx-hero-video { width: 100%; max-width: 680px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 24px 60px rgba(56, 0, 223, 0.25); }
 .bx-hero-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* The hero shows a still until the video is re-cut for the plan ladder (2026-11-30). */
+.bx-hero-video--still > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .bx-hero-video__btn { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
 .bx-hero-video__btn img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
 .bx-hero-video__btn:hover img { transform: scale(1.02); }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { BONDE_PLAN, PRICES_CHECKED_LABEL, type PlanRow } from "@/lib/compare";
+import { BONDE_PLANS, PRICES_CHECKED_LABEL, type PlanRow } from "@/lib/compare";
 
 /**
  * Building blocks for the /compare pages, styled with the live theme's
@@ -58,12 +58,14 @@ export function PlanTable({ name, plans, source }: { name: string; plans: PlanRo
                 <td>{p.note ?? ""}</td>
               </tr>
             ))}
-            <tr className="bx-table__bonde">
-              <th scope="row">{BONDE_PLAN.name}</th>
-              <td>{`$${site.proPrice} / month`}</td>
-              <td>{BONDE_PLAN.fees}</td>
-              <td>{BONDE_PLAN.note}</td>
-            </tr>
+            {BONDE_PLANS.map((p) => (
+              <tr className="bx-table__bonde" key={p.name}>
+                <th scope="row">{p.name}</th>
+                <td>{p.price}</td>
+                <td>{p.fees}</td>
+                <td>{p.note ?? ""}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>

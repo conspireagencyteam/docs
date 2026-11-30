@@ -11,9 +11,9 @@ export const site = {
   name: "Bonde",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.getbonde.com",
   description:
-    "Subscriptions for Shopify with no transaction fees, $15 a month flat, plus free bundles, upsells, loyalty and branded order tracking in the same app.",
+    "Subscriptions for Shopify with no transaction fees, from $15 a month, plus free bundles, upsells, loyalty and branded order tracking in the same app.",
   // SEO title for the marketing home page.
-  homeTitle: "Bonde: Shopify Subscriptions App, $15/month, No Transaction Fees",
+  homeTitle: "Bonde: Shopify Subscriptions App, From $15/month, No Transaction Fees",
   // SEO title for the docs home page (the visible H1 stays short).
   docsTitle: "Bonde Docs: Bundles, Subscriptions, Upsells & Loyalty for Shopify",
   docsPath: "/docs",
@@ -21,6 +21,6 @@ export const site = {
   supportEmail: "support@conspireagency.com",
   instagramUrl: "https://instagram.com/getbonde",
   agencyUrl: "https://conspireagency.com",
-  /** Public Pro price, USD per 30 days. Keep in step with the App Store plan. */
+  /** Public Pro price, USD per 30 days: where paid plans start. The whole ladder is lib/plans.ts. */
   proPrice: 15,
 } as const;
