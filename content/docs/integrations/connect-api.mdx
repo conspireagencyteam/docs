@@ -117,7 +117,7 @@ All actions are `POST /contracts/{id}/{action}` with a JSON body. Each returns `
 
 | Action | Body | What it does |
 |---|---|---|
-| `skip` | `days` (optional, 1 to 365; default one billing interval) | Moves the next order forward. The shopper gets the skip confirmation email. |
+| `skip` | `days` (optional, 1 to 365, sent as a number or a numeric string such as `"7"`; default one billing interval) | Moves the next order forward. The shopper gets the skip confirmation email. |
 | `pause` | `resume_at` (optional date), `reason` (optional) | Pauses the subscription. A resume date sets the next order to that date. |
 | `resume` | none | Resumes a paused subscription. A past due date is advanced first. |
 | `cancel` | `reason` (optional text), `reason_code` (optional: `customer_requested` default, `merchant_action`, `payment_failed`, `other`) | Cancels the subscription permanently and records the reason. |
@@ -128,6 +128,10 @@ All actions are `POST /contracts/{id}/{action}` with a JSON body. Each returns `
 | `apply-discount` | `type` (`percentage` or `fixed`), `value`, `cycles` (optional, 1 to 12), `title` (optional) | Adds a discount to the next order, or to that many orders. A fixed amount is capped at the order total. |
 | `retry-billing` | none. The subscription must be active with a failed last attempt and a valid payment method. | Charges the current cycle again. |
 | `send-payment-update` | none | Sends the shopper a secure link to update their payment method, or Shopify's update email. Returns `method` and `update_url`. |
+
+<Note>
+A timestamp at exactly midnight UTC, such as `2027-03-05T00:00:00Z`, is read as the calendar day, the same as `2027-03-05`, for `reschedule` and for the `resume_at` of `pause`. To send midnight as an exact moment, include your UTC offset, for example `2027-03-05T00:00:00-08:00`.
+</Note>
 
 Each action is checked against the permissions table on **Settings > Gorgias** for the actor you send. Every action is written to the subscription's timeline in Bonde with the performer and ticket id you sent.
 
