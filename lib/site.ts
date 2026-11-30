@@ -11,9 +11,9 @@ export const site = {
   name: "Bonde",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.getbonde.com",
   description:
-    "Subscriptions for Shopify with no transaction fees, from $15 a month, plus free bundles, upsells, loyalty and branded order tracking in the same app.",
+    "Best-in-class Shopify subscriptions without the transaction fees. One app for the whole customer journey: subscriptions, cross-sells and loyalty rewards.",
   // SEO title for the marketing home page.
-  homeTitle: "Bonde: Shopify Subscriptions App, From $15/month, No Transaction Fees",
+  homeTitle: "Bonde: Best-in-Class Shopify Subscriptions, No Transaction Fees",
   // SEO title for the docs home page (the visible H1 stays short).
   docsTitle: "Bonde Docs: Bundles, Subscriptions, Upsells & Loyalty for Shopify",
   docsPath: "/docs",
