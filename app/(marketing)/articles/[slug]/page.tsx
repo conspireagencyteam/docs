@@ -49,7 +49,7 @@ export default async function ArticlePage(props: { params: Promise<{ slug: strin
       </Section>
       <FinalCta
         title="Priced by size, never by sales."
-        text={`Bonde starts at $${site.proPrice} a month with 500 active subscriptions included, no transaction fees and a 14-day free trial.`}
+        text={`Best-in-class subscriptions without the transaction fees, with cross-sells, bundles and loyalty rewards in the same app. Plans start at $${site.proPrice} a month, with a 14-day free trial.`}
       />
     </>
   );
