@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       <section className="bonde-section color-scheme-1 bx-page">
       <div className="bonde-inner bx-prose">
         <h1 className="bonde-h1">Bonde privacy policy</h1>
-        <p className="bx-prose__meta">Effective date: September 24, 2026 (supersedes April 25, 2026)</p>
+        <p className="bx-prose__meta">Effective date: December 1, 2026 (supersedes September 24, 2026)</p>
         <h2>1. Introduction</h2>
         <p>This Privacy Policy explains how Conspire LLC (&quot;Conspire,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) collects, uses, shares, and protects information in connection with the Bonde Shopify application and related services (collectively, &quot;Bonde&quot; or the &quot;App&quot;). Bonde is installed by Shopify merchants (each a &quot;Merchant&quot;) on their Shopify stores to provide subscriptions, upsells, free gifts, bundling, merchandising, order tracking pages, transactional email, and analytics features.</p>
         <p>Bonde processes two broad categories of information: (a) information about Merchants and their personnel (the &quot;Merchant Data&quot;), for which Conspire is the data controller; and (b) information about Merchants&apos; end customers (the &quot;End-Customer Data&quot;), for which the Merchant is the data controller and Conspire acts as a data processor or service provider on the Merchant&apos;s behalf.</p>
@@ -47,6 +47,7 @@ export default function PrivacyPage() {
         <p>Log and device data: IP address, browser type, operating system, referring URL, pages viewed, and timestamps, collected when Merchants use the embedded admin or when end customers load Merchant-hosted Bonde surfaces such as tracking pages.</p>
         <p>Cookies and similar technologies: Session cookies used by Shopify App Bridge to authenticate Merchants in the embedded admin, and first-party identifiers used to measure tracking page views and engagement events. Bonde does not set advertising cookies inside the App and does not sell personal information. On getbonde.com, with your consent (the cookie banner; change it any time via &ldquo;Cookie settings&rdquo; in the footer) we load the Meta Pixel, which sets advertising cookies so we can measure our ads and show relevant ads on Facebook and Instagram; nothing loads if you decline or your browser sends a Global Privacy Control signal.</p>
         <p>Error and performance data: Diagnostic information collected through our error monitoring provider (Sentry) when the App encounters errors, including stack traces, request metadata, and a redacted snapshot of the application state.</p>
+        <p>App usage: Which screens of the App&apos;s embedded admin a Merchant&apos;s staff open and which buttons they click, onboarding survey answers, and when the App is installed, set up or uninstalled. Staff are recorded by their Shopify user ID, not by name or email, and nothing typed into a field is recorded. During a store&apos;s first week, we may also record the App&apos;s admin screens with all text and form fields masked, so we can see where the App is hard to use.</p>
         <h2>4. How We Use Information</h2>
         <p>We use the information described above to:</p>
         <p>Provide, operate, maintain, and improve the App&apos;s features for Merchants and their end customers;</p>
@@ -73,6 +74,8 @@ export default function PrivacyPage() {
         <p>Inngest Inc. (United States): background job orchestration for webhooks, scheduled tasks, and asynchronous workflows.</p>
         <p>Resend (Resend, Inc., United States): transactional email delivery, including delivery-update emails sent to tracking page subscribers.</p>
         <p>Sentry (Functional Software, Inc., United States): error monitoring and diagnostics.</p>
+        <p>Mixpanel, Inc. (United States): product analytics on the App&apos;s embedded admin and, during a store&apos;s first week, masked recordings of the admin screens.</p>
+        <p>Intercom R&amp;D Unlimited Company (Ireland): support chat in the App&apos;s admin.</p>
         <p>Meta Platforms, Inc. (United States): Conversions API event delivery, used only when the Merchant explicitly enables and configures Meta CAPI integration in the App.</p>
         <p>We may update this list from time to time. The current list reflects the sub-processors in use as of the effective date above.</p>
         <h3>7.2 Other Disclosures</h3>
@@ -89,6 +92,7 @@ export default function PrivacyPage() {
         <p>We retain Merchant Data and End-Customer Data for as long as the Merchant&apos;s installation of the App is active and for a limited period thereafter to satisfy legal, accounting, or operational requirements. When a Merchant uninstalls the App, Shopify sends us a 48-hour shop redact webhook; upon receipt, we delete the Merchant&apos;s data from our active systems in accordance with Shopify&apos;s mandatory data protection requirements.</p>
         <p>When Shopify sends us a customer redact webhook on behalf of an end customer, we delete or anonymize that end customer&apos;s personal data from our active systems, including their customer identity records, analytics rollups, and tracking page subscriber entries.</p>
         <p>End customers who opted into tracking delivery-update emails may unsubscribe at any time using the unsubscribe link included in every email; doing so suppresses further sends and removes their contact information from our active subscriber list.</p>
+        <p>App usage records are kept after a Merchant uninstalls so we can understand why stores leave. When Shopify sends the shop redact webhook, the store domain on those records is replaced with a random identifier and staff IDs are removed, so they no longer identify the store or its staff.</p>
         <p>Aggregated, de-identified data that cannot reasonably be used to identify an individual may be retained indefinitely for analytics, model evaluation, and product improvement.</p>
         <h2>10. Your Rights</h2>
         <h3>10.1 Rights of Merchants</h3>
