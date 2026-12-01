@@ -15,13 +15,15 @@ This guide covers how to configure subscription plans for your products.
 
 <Steps>
   <Step title="Navigate to subscription products">
-    In the Bonde app, go to **Subscriptions > Products** and click **Manage Products**.
+    In the Bonde app, go to **Subscriptions** and click **Manage products**.
   </Step>
   <Step title="Select a product">
     Select a product to configure subscriptions for.
   </Step>
   <Step title="Add subscription plans">
     Click **Add plan** (**Add your first plan** on a product with none yet) to create a subscription plan. In **Create Subscription Plan**, set how often it delivers under **Every** and the subscriber discount under **Discount value**, then click **Create Plan**. You can create multiple plans with different intervals and discounts.
+
+    ![The Create Subscription Plan modal with the delivery frequency interval type and Every fields, the plan name, Discount type and Discount value, and the Introductory offer, Free shipping and Advanced options settings.](/docs/subscriptions/create-plan.png)
   </Step>
 </Steps>
 
@@ -64,6 +66,8 @@ Each plan includes:
 
 Check **Introductory offer** on a plan to give new subscribers a bigger discount, a fixed amount off or a set price on their first order, and choose how many orders it covers (1 is the checkout order; 3 covers checkout plus the next two renewals). The ongoing discount above applies from the order after that.
 
+![The Introductory offer option ticked, with the introductory discount type, a 30% introductory discount for the first 1 order and the summary "30% off on the first order, then 15% off on every renewal."](/docs/subscriptions/introductory-offer.png)
+
 The subscribe box shows the first-order price with "first order, then $X", the cart's frequency picker reads "Every month · 30% off first order, then save 15%", and the customer account and emails say when the price changes. Bonde moves the subscription to the ongoing price automatically before the first order at the ongoing price is charged. Changing frequency or swapping a product keeps the introductory price while the offer lasts.
 
 Plans with an introductory offer pair well with a [subscription journey](/docs/subscriptions/journeys): the journey editor shows the offer on order 1 of its timeline.
@@ -72,9 +76,11 @@ Plans with an introductory offer pair well with a [subscription journey](/docs/s
 
 You can configure additional options for each plan:
 
+![The Advanced options of a subscription plan with Minimum billing cycles, Maximum billing cycles, Delivery cutoff (days), Pre-anchor behavior and the Billing frequency (advanced) interval and count.](/docs/subscriptions/advanced-options.png)
+
 - **Minimum billing cycles**: Set a minimum commitment period (note: local regulations may have rules against preventing cancellations)
 - **Maximum billing cycles**: Set when the subscription automatically ends
-- **Delivery cut-off days**: How many days before delivery that changes can no longer be made
+- **Delivery cutoff (days)**: How many days before delivery that changes can no longer be made
 
 ## Variant-level subscriptions
 
