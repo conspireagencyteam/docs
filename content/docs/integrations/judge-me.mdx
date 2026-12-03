@@ -1,0 +1,99 @@
+---
+title: "Judge.me"
+description: "Give customers store credit when they review a product they bought. Connect Judge.me, then set the amount in a loyalty program."
+---
+
+When a verified buyer reviews a product in Judge.me, Bonde adds store credit to their account. That Shopify store credit comes off their next order at checkout.
+
+Review rewards are part of Loyalty and are included in every paid Bonde plan.
+
+## Requirements
+
+- A paid Bonde plan
+- Judge.me installed on your store. Judge.me's free plan works.
+
+## Connect Judge.me
+
+<Steps>
+  <Step title="Open Review apps in Bonde">
+    Go to **Settings > Review apps**.
+  </Step>
+  <Step title="Connect">
+    Click **Connect Judge.me**. Judge.me asks you to approve Bonde. Bonde reads your reviews, your reviewers and your shop details. It writes nothing to Judge.me.
+  </Step>
+  <Step title="Check the status">
+    You come back to Bonde and the Judge.me card shows **Connected**.
+
+    ![The Review apps page: the Judge.me card showing Connected with a Disconnect button, and the rules for how a review earns.](/docs/integrations/judge-me-review-apps.png)
+  </Step>
+</Steps>
+
+<Note>
+Approve with the Judge.me account for this store. Bonde refuses a Judge.me account that belongs to another store.
+</Note>
+
+## Set the reward
+
+The amount lives in a loyalty program, like every other reward.
+
+<Steps>
+  <Step title="Create a program">
+    Open **Loyalty** and click **Create program**.
+  </Step>
+  <Step title="Choose the trigger">
+    Set **Trigger Event** to **Review Submitted**.
+  </Step>
+  <Step title="Set the amounts">
+    Enter the **Credit Value** a review earns. To pay more for a review with a photo or video, enter the **Extra for a photo or video**.
+
+    ![A loyalty program with the trigger Review Submitted, $2 extra for a photo or video, and a fixed credit value of $5.](/docs/integrations/judge-me-program.png)
+  </Step>
+  <Step title="Check the limit">
+    A new review program starts with a limit of $25 per customer per month under **Credit Caps**. Change the amount or the period, or turn it off.
+  </Step>
+  <Step title="Turn it on">
+    Set **Status** to **Active** and click **Save**.
+  </Step>
+</Steps>
+
+Review programs pay a fixed amount. See [Give customers store credit rewards](/docs/loyalty/rewards) for expiration, caps and how programs combine.
+
+## Who earns
+
+- **Verified buyers.** Judge.me marks the reviewer as a verified buyer. That covers a review written from a Judge.me review request email, and a review written on your product page once the buyer confirms it by email.
+- **Customers of your store.** The reviewer's email matches a customer in Shopify.
+- **Any rating.** Credit is added when the review is submitted, whatever the star rating. Bonde does not read the rating.
+- **Once for each product.** A customer earns once for each product they review. Editing a review does not earn again.
+- **Product reviews.** Store reviews do not earn.
+- **New reviews.** Imported reviews, and reviews written before you connected, do not earn.
+
+## See what each review earned
+
+**Recent reviews** on the Review apps page lists every review Judge.me told Bonde about, with the customer, the product and what happened.
+
+| What happened | What it means |
+|---|---|
+| **Earned** | Store credit was added. The line shows the amount. |
+| **Not a verified buyer** | Judge.me has not marked the reviewer as a verified buyer. If the buyer confirms their review by email, it earns then. |
+| **No customer with this email** | The reviewer's email is not a customer in your store, so there is no account to credit. |
+| **Already earned for this product** | This customer earned for this product before. |
+| **Limit reached for this customer** | The program's limit for the period is used up. |
+| **No active review program** | No loyalty program with the trigger Review Submitted is active. |
+| **Store review** | The review is about your store, not a product. |
+| **Imported review** or **Written before you connected** | The review was not written after you connected. |
+
+The customer sees the credit in their account, under the name you gave the program. If you send the reward email, they get it as well.
+
+## Tell your customers
+
+Judge.me sends the review request, so include your offer in that email. In Judge.me, edit your review request email template to add a line like "Review a product you bought and get $5 in store credit."
+
+If you use the Rewards Widget on your storefront, it lists **Review a product you bought** with your other ways to earn.
+
+<Note>
+If Judge.me's own coupons for reviews are on, a reviewer gets the coupon and the store credit. To give only one, turn the coupons off in Judge.me under **Settings > Rewards > Coupons**.
+</Note>
+
+## Disconnect
+
+Go to **Settings > Review apps** and click **Disconnect**. Bonde stops listening for reviews. Store credit already issued stays with the customer.
