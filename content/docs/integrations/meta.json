@@ -1,5 +1,5 @@
 {
   "title": "Integrations",
   "defaultOpen": true,
-  "pages": ["index", "gorgias", "gorgias-ai-agent", "connect-api"]
+  "pages": ["index", "gorgias", "gorgias-ai-agent", "judge-me", "connect-api"]
 }
