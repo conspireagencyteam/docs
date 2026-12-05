@@ -1,0 +1,54 @@
+---
+title: "Shopify subscription apps that retry failed payments automatically"
+description: "Which Shopify subscription apps retry a declined renewal by themselves: Shopify Subscriptions, Bonde, Appstle, Recharge, Loop, Skio and Seal, what each lets you set (attempts, days between, what happens after the last one), what it costs and the fee on each renewal."
+date: "2026-12-05"
+checked: "2026-12-05"
+---
+
+Most Shopify subscription apps retry a declined renewal charge automatically. **Shopify Subscriptions**, Shopify's own free app, lets you set the number of retries, the days between them and what happens after the last one. **Bonde** does the same and emails the customer a link to update their card. **Appstle** lists payment retry on its free plan. **Recharge**, **Loop** and **Skio** sell payment recovery as a feature of their paid plans, with a fee on every transaction. **Seal**'s listing does not describe retries.
+
+What separates them is how much of the retry you control, whether the customer is asked to fix their card, and what the app charges on each renewal it recovers.
+
+<Note>
+Bonde is our app, and this page is published on its site by the team that makes it. Read it as one side of the comparison. Every price, plan and feature for another app is copied from that app's own Shopify App Store listing or Shopify's Help Center, read 5 December 2026, with a link. Check the listing before you decide: prices and plans change.
+</Note>
+
+## The apps, compared
+
+| App | What its listing or help page says about failed payments | Plan with retries | Transaction fee |
+|---|---|---|---|
+| [Shopify Subscriptions](https://apps.shopify.com/shopify-subscriptions) | Set the number of retry attempts, the days between them, and whether to skip, pause or cancel when all fail; a notification goes to the customer in each case ([Help Center](https://help.shopify.com/en/manual/products/purchase-options/subscriptions/shopify-subscriptions/manage-subscriptions/manage-app-settings)) | Free | None stated |
+| [Bonde](https://apps.shopify.com/bonde-subscription-upsells) | "Failed-payment retries and dunning": your own attempts and days between, a card update email, then pause or cancel | Pro, $15 a month with 500 active subscriptions, then 5 cents a month for each extra one | None |
+| [Appstle Subscriptions](https://apps.shopify.com/subscriptions-by-appstle) | "Payment Retry" in the Free plan's feature list | Free, up to $500 a month in subscriptions; Starter $10 a month up to $5,000 | 0% |
+| [Recharge](https://apps.shopify.com/subscription-payments) | "Recover declined cards automatically"; "Failed Payment Recovery" on Starter | Starter, $149 a month | 1.50% + 20¢ per transaction on Starter, 1.25% + 20¢ on Scale ($499 a month) |
+| [Loop Subscriptions](https://apps.shopify.com/loop-subscriptions) | "Auto retries & dunning"; "Advanced payment recovery campaigns" on Starter | Starter, $99 a month | 1% on Starter, 0.75% on Pro ($399 a month), plus a per-order fee on loyalty orders |
+| [Skio](https://apps.shopify.com/skio) | "Smart Payment Recovery" on its one plan | Scale, $599 a month | 1.25% + 20¢ |
+| [Seal Subscriptions](https://apps.shopify.com/seal-subscriptions) | Not described on its listing | Not stated | 0% |
+
+All figures read 5 December 2026. None of the other listings gives a default retry schedule, and only Shopify's Help Center says what happens after the last attempt. Loop is free up to 50 active subscriptions; Seal is free up to 50 subscriptions, then $5.95 to $24.95 a month up to 500.
+
+## What to check before you choose
+
+- **Can you set the schedule?** How many attempts, and how many days apart. An early retry gives a card that was briefly over its limit another chance; a later one reaches past the customer's next pay day.
+- **Is the customer asked to fix it?** A retry on an expired or replaced card fails every time. An email with a link to update the card gives the customer a way to fix it.
+- **What happens after the last attempt?** Pausing keeps the subscription and its history, so the customer can resume after updating their card. Cancelling ends it.
+- **Does it skip what a retry cannot fix?** A revoked or stolen card will never go through, so retrying it changes nothing.
+- **What does it cost on each recovered renewal?** A percentage fee applies to the renewals a retry saves as much as to the rest.
+
+## Which one suits which store
+
+**Shopify Subscriptions** is the free choice, and its retry settings cover attempts, days between and the final action, with a separate setting for renewals that fail because a product is out of stock. It is the right start for a store that wants retries and little else.
+
+**Bonde** retries on a schedule you set under **Subscriptions > Settings > Failed payments**, by default 3, 7, 14 and 21 days after the failure. Each declined renewal sends the customer a **Card declined** email with a link to update their card, and after the last attempt the subscription is paused until they do, or cancelled if you prefer. Failures a retry cannot fix, such as a revoked card, are not retried, a daily check catches any renewal that did not run at all, and a **Card expiring** email goes out before a card on an active subscription runs out. The emails are off until you turn them on and need a verified sending domain. Retries come with subscriptions on every paid plan: $15 a month includes 500 active subscriptions, $99 includes 2,500 and $399 includes 10,000, each extra one is 5 cents a month, and there is no transaction fee. What it does not do: subscriptions are not on its Free plan, and it is newer than the others here, with 4 reviews on its listing on 5 December 2026. The full setup is in [Handle cancellations, pauses and failed payments](/docs/subscriptions/retention#when-a-renewal-payment-fails).
+
+**Appstle Subscriptions** puts payment retry on its free plan, and its paid plans are priced by subscription revenue with no transaction fee: Starter $10 a month up to $5,000, Business $30 up to $15,000, Business Premium $100 up to $100,000.
+
+**Recharge**, **Loop** and **Skio** present payment recovery as a selling point of their paid plans, built for larger subscription programs. Their listings do not give the retry schedule or the final action, so ask before you move. Each takes a percentage of every transaction on those plans.
+
+**Seal Subscriptions** is low cost and fee free up to 500 subscriptions, but its listing says nothing about failed payments, so confirm how it handles them before relying on it.
+
+If you are moving subscriptions to Bonde from another app, see [migrating subscriptions](/docs/subscriptions/migrating), or the side-by-side pages for [Recharge](/compare/recharge), [Skio](/compare/skio) and [Appstle](/compare/appstle).
+
+## How we chose them
+
+We included the apps ChatGPT, Perplexity and Claude named or linked when asked for a Shopify subscription app that retries failed payments, in early December 2026, plus Bonde. We read each one's own App Store listing on 5 December 2026, and Shopify's Help Center page for Shopify Subscriptions' billing settings the same day, and stated plans, prices and fees as each gives them. A feature is counted only where the listing or help page names it, and a fee only where the listing states one. Facts about Bonde come from its listing, getbonde.com and its documentation, read the same day.
