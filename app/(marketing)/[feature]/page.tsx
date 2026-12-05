@@ -39,6 +39,7 @@ const RELATED_ARTICLES: Record<string, string[]> = {
   subscriptions: [
     "shopify-subscription-apps-no-transaction-fees",
     "shopify-subscription-customer-portal-skip-swap-pause",
+    "shopify-subscription-apps-failed-payment-retries",
     "shopify-build-a-box-subscription-apps",
     "shopify-app-bundles-subscriptions-upsells-in-one",
   ],
