@@ -1,0 +1,69 @@
+---
+title: "Let customers pay subscription renewals with store credit"
+description: "Turn on store credit on renewals in Bonde so a customer's Shopify store credit pays for their next subscription order automatically, with a cap you set, an opt-in or opt-out switch in their account, and the credit returned if the charge fails."
+---
+
+Bonde can spend a customer's Shopify store credit on their subscription renewals. When a renewal is charged, Bonde takes the credit from their balance and takes the same amount off that order, and their saved card pays the rest. You choose whether customers opt in from their account or it is on for everyone, and how much of an order credit may cover.
+
+It uses Shopify's native store credit, so it spends credit from any source: rewards from [Bonde Loyalty](/docs/loyalty), credit you issued by hand in the Shopify admin, or credit from a refund.
+
+## Turn it on
+
+<Steps>
+  <Step title="Open the settings">
+    Go to **Subscriptions > Settings** and find **Store credit on renewals**.
+
+    {/* SCREENSHOT: Subscriptions > Settings, the Store credit on renewals card with Off, Customers opt in from their account, On for everyone (customers can opt out) and the Maximum share of the order field. Save as /docs/subscriptions/store-credit-renewals-settings.png */}
+  </Step>
+  <Step title="Choose who it applies to">
+    - **Off**: renewals are charged in full, whatever the customer's balance
+    - **Customers opt in from their account**: credit is spent only for customers who turn it on
+    - **On for everyone (customers can opt out)**: credit is spent for every customer who has some, unless they turn it off
+  </Step>
+  <Step title="Set the cap">
+    **Maximum share of the order** is the most credit can cover, as a percentage of the renewal's products subtotal (1 to 100). At 100, a customer with enough credit pays nothing for the products; at 50, credit covers at most half.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The setting applies from the next renewal Bonde charges.
+  </Step>
+</Steps>
+
+## What the customer sees
+
+Once it is on, each active subscription in the customer's account has a **Store credit** section. It shows their balance ("You have $12.00 in store credit.") and one button:
+
+- **Apply store credit to my renewals**, when it is not applied for them yet
+- **Stop applying store credit**, when it is
+
+With **Customers opt in from their account**, nobody's credit is spent until they press the first button. With **On for everyone**, the credit is applied unless they press the second. The choice is per customer and covers all of their subscriptions.
+
+{/* SCREENSHOT: The customer portal on Kept, a subscription with the Store credit section: the balance line and the Apply store credit to my renewals button. Placeholder customer name. Save as /docs/subscriptions/store-credit-renewals-portal.png */}
+
+See [Customer portal](/docs/subscriptions/customer-portal) for everything else customers can do there.
+
+## How a renewal uses the credit
+
+When Bonde charges a renewal for a customer it applies to:
+
+1. It reads their store credit balance in the subscription's currency.
+2. It works out the amount: the smaller of their balance and your cap on the products subtotal. Discounts already on that order, such as a [journey](/docs/subscriptions/journeys) perk, come off the subtotal first, so credit never covers more than what is left.
+3. It takes that amount from their store credit and adds a discount of the same amount, titled **Store credit applied**, to that one order. The discount is for that order only and does not carry over to later renewals.
+4. Their saved payment method is charged for the rest.
+
+The order shows the full price with the **Store credit applied** discount on it.
+
+If the charge fails, or the subscription is cancelled before the charge goes through, Bonde returns the credit to the customer's balance and removes the discount. The renewal then follows your [failed payment settings](/docs/subscriptions/retention) like any other.
+
+Shipping is not covered by store credit on renewals: the cap and the amount are worked out on the products only.
+
+<Note>
+Credit in another currency is not spent. A customer whose balance is in a different currency from their subscription is charged in full.
+</Note>
+
+## Pair it with loyalty rewards
+
+Store credit on renewals is what makes a loyalty reward useful to a subscriber who never visits the checkout. With [Bonde Loyalty](/docs/loyalty/rewards) you can pay credit for every renewal, or after a number of renewals, and the next renewal spends it automatically. See [Loyalty widgets](/docs/loyalty/widgets) for showing customers their balance in their account.
+
+## About Shopify's own setting
+
+In version 2027-01 of its subscription API, Shopify added a setting that lets an app allow store credit on a selling plan and on each subscription contract ([Shopify developer docs, Use store credit with subscriptions](https://shopify.dev/docs/apps/build/purchase-options/subscriptions/store-credit), read 7 December 2026). Bonde's store credit on renewals is its own feature and does not depend on it: you turn it on once in Bonde's settings and it covers every subscription.
