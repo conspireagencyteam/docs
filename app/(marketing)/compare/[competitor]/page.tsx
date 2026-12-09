@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { COMPETITORS, getCompetitor } from "@/lib/compare";
 import { site } from "@/lib/site";
 import CompareCalculator from "@/components/marketing/CompareCalculator";
+import RelatedArticles from "@/components/marketing/RelatedArticles";
 import { Arrow, Eyebrow, Faq, FinalCta, PlanTable, Section } from "@/components/marketing/CompareBlocks";
 
 export const dynamicParams = false;
@@ -16,7 +18,7 @@ export async function generateMetadata(props: { params: Promise<{ competitor: st
   const c = getCompetitor(competitor);
   if (!c) notFound();
   return {
-    title: `${c.name} alternative: pricing compared`,
+    title: `${c.name} alternative for Shopify subscriptions: pricing and fees compared (2026)`,
     description: `${c.name} vs Bonde for subscriptions: current ${c.name} pricing, what you'd pay at your size, and how to move your subscribers. ${c.tagline}`,
     alternates: { canonical: `/compare/${c.slug}` },
   };
@@ -78,6 +80,31 @@ export default async function ComparePage(props: { params: Promise<{ competitor:
           </div>
         </div>
       </Section>
+
+      <RelatedArticles
+        heading={`More ${c.name} alternatives, compared`}
+        slugs={[
+          "best-recharge-alternatives-shopify-subscriptions",
+          "shopify-subscription-apps-no-transaction-fees",
+          "shopify-subscription-customer-portal-skip-swap-pause",
+          "shopify-subscription-apps-failed-payment-retries",
+        ]}
+        intro={
+          <>
+            {`This page compares ${c.name} with Bonde alone. For every app worth a look, with 2026 pricing, fees and features side by side, read the `}
+            <Link href="/articles/best-recharge-alternatives-shopify-subscriptions">best Recharge alternatives for Shopify</Link>
+            {" and the "}
+            <Link href="/articles/shopify-subscription-apps-no-transaction-fees">subscription apps with no transaction fees</Link>
+            {". Bonde against the others: "}
+            {COMPETITORS.filter((o) => o.slug !== c.slug).map((o, i, list) => (
+              <span key={o.slug}>
+                <Link href={`/compare/${o.slug}`}>{o.name}</Link>
+                {i < list.length - 1 ? " and " : "."}
+              </span>
+            ))}
+          </>
+        }
+      />
 
       <Faq items={c.faqs} />
       <FinalCta

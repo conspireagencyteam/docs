@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import { mdxComponents } from "@/components/mdx";
-import { articleDateLabel, articles } from "@/lib/articles";
+import { articleDateLabel, articles, articlesNewestFirst } from "@/lib/articles";
+import { COMPETITORS } from "@/lib/compare";
+import RelatedArticles from "@/components/marketing/RelatedArticles";
 import { site } from "@/lib/site";
 import { Eyebrow, FinalCta, Section } from "@/components/marketing/CompareBlocks";
 
@@ -47,6 +50,25 @@ export default async function ArticlePage(props: { params: Promise<{ slug: strin
           <MDX components={{ ...defaultMdxComponents, ...mdxComponents }} />
         </article>
       </Section>
+      <RelatedArticles
+        heading="More Shopify app comparisons"
+        slugs={articlesNewestFirst()
+          .filter((o) => o.url !== a.url)
+          .map((o) => o.slugs[0])}
+        intro={
+          <>
+            {"Moving subscribers from another app? See Bonde side by side with "}
+            {COMPETITORS.map((c, i, list) => (
+              <span key={c.slug}>
+                <Link href={`/compare/${c.slug}`}>{c.name}</Link>
+                {i < list.length - 2 ? ", " : i === list.length - 2 ? " and " : ""}
+              </span>
+            ))}
+            {", or "}
+            <Link href="/compare">what each subscription app costs at your size</Link>.
+          </>
+        }
+      />
       <FinalCta
         title="Priced by size, never by sales."
         text={`Best-in-class subscriptions without the transaction fees, with cross-sells, bundles and loyalty rewards in the same app. Plans start at $${site.proPrice} a month, with a 14-day free trial.`}

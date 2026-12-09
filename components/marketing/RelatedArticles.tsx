@@ -1,3 +1,4 @@
+import type React from "react";
 import Link from "next/link";
 import { articleDateLabel, articles, articlesNewestFirst } from "@/lib/articles";
 import { Arrow, Eyebrow, Section } from "@/components/marketing/CompareBlocks";
@@ -9,7 +10,18 @@ type Article = NonNullable<ReturnType<typeof articles.getPage>>;
  * with no article is skipped), or every article newest first when no slugs are
  * given. Renders nothing when there is no article to show.
  */
-export default function RelatedArticles({ slugs, limit }: { slugs?: string[]; limit?: number }) {
+export default function RelatedArticles({
+  slugs,
+  limit,
+  intro,
+  heading = "How the Shopify apps compare",
+}: {
+  slugs?: string[];
+  limit?: number;
+  /** A paragraph under the heading, for links in body copy (compare pages, other articles). */
+  intro?: React.ReactNode;
+  heading?: string;
+}) {
   const all: Article[] = slugs
     ? slugs.map((s) => articles.getPage([s])).filter((a): a is Article => Boolean(a))
     : articlesNewestFirst();
@@ -19,7 +31,8 @@ export default function RelatedArticles({ slugs, limit }: { slugs?: string[]; li
     <Section tight>
       <div className="bx-compare__head">
         <Eyebrow>COMPARED PLAINLY</Eyebrow>
-        <h2 className="bonde-h2">How the Shopify apps compare</h2>
+        <h2 className="bonde-h2">{heading}</h2>
+        {intro ? <p className="bonde-body bx-compare__lead">{intro}</p> : null}
       </div>
       <div className="bx-compare__cards">
         {list.map((a) => (
