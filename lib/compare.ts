@@ -11,8 +11,8 @@
 
 import { METERED_PLANS, OVERAGE_CENTS, TRIAL_DAYS } from "@/lib/plans";
 
-export const PRICES_CHECKED = "2026-11-05";
-export const PRICES_CHECKED_LABEL = "5 November 2026";
+export const PRICES_CHECKED = "2026-12-17";
+export const PRICES_CHECKED_LABEL = "17 December 2026";
 
 export interface PlanRow {
   name: string;
@@ -88,7 +88,7 @@ export const COMPETITORS: Competitor[] = [
     faqs: [
       {
         q: "What does Recharge charge now?",
-        a: "As of 5 November 2026, Recharge's Shopify App Store listing shows Starter at $149 a month plus 1.50% + 20¢ per transaction, and Scale at $499 a month plus 1.25% + 20¢ per transaction. Older figures you'll see quoted around the web are out of date.",
+        a: "As of 17 December 2026, Recharge's Shopify App Store listing shows Starter at $149 a month plus 1.50% + 20¢ per transaction, and Scale at $499 a month plus 1.25% + 20¢ per transaction. Older figures you'll see quoted around the web are out of date.",
       },
       {
         q: "Will my subscribers need to sign up again?",
@@ -127,7 +127,7 @@ export const COMPETITORS: Competitor[] = [
     faqs: [
       {
         q: "Skio is part of Recharge now. Does that change anything?",
-        a: "Skio still has its own app and pricing: $599 a month (or $5,988 a year) plus 1.25% + 20¢ per transaction on its Shopify App Store listing as of 5 November 2026.",
+        a: "Skio still has its own app and pricing: $599 a month (or $5,988 a year) plus 1.25% + 20¢ per transaction on its Shopify App Store listing as of 17 December 2026.",
       },
       {
         q: "Will subscribers have to re-enter their card?",
