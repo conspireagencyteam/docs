@@ -1,0 +1,56 @@
+---
+title: "Recover failed subscription payments on Shopify: automatic retries and card update emails"
+description: "How Bonde, the Shopify subscription app, recovers a declined renewal: it retries the charge on a schedule you set, emails the customer a link to update their card, and pauses or cancels after the last attempt. Also what Shopify Subscriptions offers."
+---
+
+When a subscription renewal is declined on a Shopify store running Bonde, Bonde retries the charge automatically on a schedule you set, emails the customer a link to update their card, and after the last attempt pauses the subscription (or cancels it, if you prefer) instead of losing the subscriber. You set it once, under **Subscriptions > Settings > Failed payments**.
+
+## Set the retry schedule
+
+<Steps>
+  <Step title="Open the settings">
+    Go to **Subscriptions > Settings** and find **Failed payments**.
+
+    ![The Failed payments section of Subscription Settings with charge attempts, days between attempts, the pause or cancel choice after the last attempt and a summary of the retry schedule.](/docs/subscriptions/failed-payments.png)
+  </Step>
+  <Step title="Choose how many times to try">
+    **Charge attempts before the final action** counts the first charge as well as the retries.
+  </Step>
+  <Step title="Choose the days between attempts">
+    **Days between attempts** takes the waits between tries, for example `3, 7, 14, 21`. An early retry gives a card that was briefly over its limit another chance; a later one reaches past the customer's next pay day.
+  </Step>
+  <Step title="Choose what happens after the last attempt">
+    **After the last attempt**: pause the subscription or cancel it. A paused subscription ships and charges nothing until it is resumed, and keeps its history, so the customer can update their card and carry on.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The schedule applies to the next renewal that fails.
+  </Step>
+</Steps>
+
+<Tip>
+Failures a retry cannot fix, such as a revoked card, are not retried. A daily check catches any renewal that did not run at all.
+</Tip>
+
+## Ask the customer to fix their card
+
+A retry on an expired or replaced card fails every time, so the emails do most of the recovering. Under **Emails**, activate:
+
+| Email | When it sends |
+|-------|---------------|
+| Card declined | When a renewal charge is declined, with a link to update the card |
+| Subscription paused (payment failed) | After the last attempt, when the subscription is paused, with a link to update the card |
+| Card expiring | Before the card on an active subscription runs out, so it is replaced before a renewal fails |
+
+Templates are off until you activate them, and sending needs a verified sending domain under **Emails > Settings**. Each template shows the variables you can use.
+
+## Shopify's own Subscriptions app
+
+Shopify's free [Shopify Subscriptions](https://apps.shopify.com/shopify-subscriptions) app has retry settings too: the number of retry attempts, the days between them, and whether to skip, pause or cancel when all of them fail, with a notification to the customer in each case. It also has its own setting for renewals that fail because a product is out of stock ([Shopify Help Center](https://help.shopify.com/en/manual/products/purchase-options/subscriptions/shopify-subscriptions/manage-subscriptions/manage-app-settings), read 20 December 2026). If retries are all you need, it is a good place to start. Bonde adds the card expiring email before a renewal fails, a cancellation flow with save offers, and bundles, upsells and store credit loyalty in the same app.
+
+Comparing apps? [Shopify subscription apps that retry failed payments automatically](/articles/shopify-subscription-apps-failed-payment-retries) sets Bonde beside Shopify Subscriptions, Appstle, Recharge, Loop, Skio and Seal, with each listing's plans and fees.
+
+## Related
+
+- [Cancellation flow, pauses and the emails around a renewal](/docs/subscriptions/retention)
+- [Let customers pay renewals with store credit](/docs/subscriptions/store-credit-renewals): if a charge fails, the credit is returned
+- [Managing contracts](/docs/subscriptions/managing-contracts)
