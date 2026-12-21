@@ -1,6 +1,6 @@
 ---
 title: "Send automatic subscription emails"
-description: "Bonde emails subscribers when they subscribe, before and after each charge, when they cancel, and when a card is declined or expiring."
+description: "Bonde emails subscribers when they subscribe, before and after each charge, when they skip, cancel or resume from a pause, when a card is declined or expiring, and when they earn store credit."
 ---
 
 Bonde sends automated emails to keep subscribers informed about their subscriptions. Emails are sent from your own domain when verified, ensuring consistent branding and reliable delivery.
@@ -13,14 +13,35 @@ Bonde sends automated emails to keep subscribers informed about their subscripti
 
 ## Email types
 
+Each email has its own template under **Email templates**, on the **Customer** tab.
+
+**Subscriptions**
+
 | Email | When it's sent |
 |-------|----------------|
 | **Subscription activation** | When a customer first subscribes |
-| **Upcoming charge** | Before a recurring charge (configurable lead time) |
-| **Charge confirmation** | After a successful recurring payment |
-| **Subscription cancelled** | When a subscription is cancelled |
-| **Card declined** | When a payment fails |
-| **Card expiring** | When a saved card is about to expire |
+| **Subscription upcoming charge** | A few days before a renewal is charged (set the lead time in **Subscriptions > Settings > Customer notifications**), with a link to skip |
+| **Subscription recurring charge confirmation** | Each time a renewal payment goes through |
+| **Skip confirmation** | When a customer skips their next order |
+| **Subscription resuming soon** | A few days before a paused subscription resumes on its own |
+| **Subscriptions aligned** | When billing dates are lined up so several subscriptions ship together (see [order consolidation](/docs/subscriptions/order-consolidation)) |
+| **Subscription cancellation** | When a subscription is cancelled, with a link to restart it |
+
+**Payments** (see [failed payments](/docs/subscriptions/failed-payments))
+
+| Email | When it's sent |
+|-------|----------------|
+| **Card declined** | When a renewal charge is declined, with a link to update the card |
+| **Subscription paused (payment failed)** | When the retries for a declined renewal are used up and the subscription is paused until the card is updated |
+| **Card expiring** | When the card on an active subscription expires before the next billing date |
+
+**Store credit and moving apps**
+
+| Email | When it's sent |
+|-------|----------------|
+| **Reward credit earned** | When a customer earns store credit from a reward program |
+| **Referral reward earned** | When someone a customer referred places an order and the customer earns store credit |
+| **Migrated subscription: add a payment method** | When a subscriber imported from another subscription app needs to add a payment method (see [migrating](/docs/subscriptions/migrating)) |
 
 ![The Email Templates page on the Customer tab, listing each customer email template with its Inactive status.](/docs/emails/templates-list.png)
 
