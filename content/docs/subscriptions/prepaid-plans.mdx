@@ -1,6 +1,6 @@
 ---
-title: "Sell prepaid subscriptions and minimum commitments"
-description: "Bill several deliveries at once, or require a minimum number of orders."
+title: "Sell prepaid subscriptions on Shopify: pay for 3 months, ship every month"
+description: "Let a customer pay up front for several deliveries on Shopify, for example three months at once with a box shipped each month, and renew it automatically."
 ---
 
 <YouTube
@@ -9,9 +9,13 @@ description: "Bill several deliveries at once, or require a minimum number of or
   caption="Step by step: Sell prepaid subscriptions on Shopify."
 />
 
-## Prepaid plans
+A prepaid subscription charges the customer once for several deliveries: pay for three months today, get a box every month, then renew for the next three. In Bonde it is a setting on an ordinary subscription plan. You choose how often it ships and how often it bills, and no second product is needed.
 
-A prepaid plan bills less often than it delivers: for example, deliver every month and bill every three months, so the customer pays for three deliveries up front.
+Shopify's own Shopify Subscriptions app lists discount, delivery frequency, billing day and an end after a set number of orders as its plan options. Its help pages do not mention prepaid plans ([Adding and editing plans](https://help.shopify.com/en/manual/products/purchase-options/subscriptions/shopify-subscriptions/manage-subscriptions/add-edit-plans), read December 22, 2026).
+
+## Set up a prepaid plan
+
+A prepaid plan bills less often than it delivers. For example: deliver every month, bill every three months.
 
 <Steps>
   <Step title="Open the plan">
@@ -31,6 +35,12 @@ A prepaid plan bills less often than it delivers: for example, deliver every mon
 </Steps>
 
 On the product page the subscribe box shows the price per delivery and the total per charge, and the frequency option reads, for example, **Every month · 3 deliveries prepaid**.
+
+## What happens after the customer pays
+
+Shopify makes one order for the whole prepaid period, with each delivery scheduled inside it. Each delivery opens for fulfillment on its own date, and stock is committed then, not on the day of payment ([Shopify's guide to subscription fulfillments](https://shopify.dev/docs/apps/build/purchase-options/subscriptions/fulfillments), read December 22, 2026). So a customer who prepays for three months in January has one January order with three deliveries, not three orders.
+
+When the prepaid period ends, Bonde charges the next one and Shopify creates a new order with its own scheduled deliveries.
 
 ## Minimum number of orders
 
