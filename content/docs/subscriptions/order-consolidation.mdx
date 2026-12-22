@@ -1,9 +1,11 @@
 ---
-title: "Combine subscription orders into one shipment"
-description: "Find customers with several subscriptions billing within days of each other and align their billing dates so the orders ship together."
+title: "Combine a customer's Shopify subscriptions into one order and one shipment"
+description: "When one customer has several Shopify subscriptions, line up their dates so they renew as one charge and one order, and ship in one box."
 ---
 
-Order Consolidation helps you save on shipping by identifying customers with multiple subscriptions billing within days of each other, and aligning them to ship together.
+When a customer has several subscriptions due on the same day, Bonde renews them together: one charge and one Shopify order with every item on it, so you can pack one box. When the dates are a few days apart, Order Consolidation finds those customers and lets you, or the customer, move the subscriptions to one date.
+
+Shopify's own Shopify Subscriptions app lets you reschedule a subscription's upcoming orders. Its help page does not describe combining a customer's separate subscriptions into one order ([Managing subscriptions](https://help.shopify.com/en/manual/products/purchase-options/shopify-subscriptions/manage-subscriptions), read December 22, 2026).
 
 <YouTube
   id="JQ7OsJaqx3w"
@@ -13,12 +15,18 @@ Order Consolidation helps you save on shipping by identifying customers with mul
 
 ## How it works
 
-When a customer has multiple active subscriptions, their orders might bill on different days (e.g., one on the 5th and another on the 8th). This results in separate shipments and duplicate shipping costs.
+When a customer has multiple active subscriptions, their orders might bill on different days (e.g., one on the 5th and another on the 8th). This results in two orders, two shipments and two shipping costs.
 
 Order Consolidation:
-- Detects subscriptions billing within your configured window (e.g., 7 days apart)
-- Shows you the potential shipping savings
-- Lets you align billing dates with one click so orders ship together
+- Finds subscriptions billing within the window you set (e.g., 7 days apart)
+- Shows an estimate of the shipping you could save
+- Lets you move them to one billing date
+
+On that date, Bonde charges the customer once and creates one order with the items from every subscription due that day. If any of them has [free shipping](/docs/subscriptions/free-shipping), the combined order ships free.
+
+<Note>
+Bonde groups subscriptions by customer and date. It does not compare shipping addresses, so if a customer sends one subscription to a different address, such as a gift, check the addresses before you align.
+</Note>
 
 ## Enabling order consolidation
 
@@ -61,16 +69,16 @@ Navigate to **Subscriptions > Order Consolidation** to see the dashboard.
 The stats banner shows:
 - **Near-miss orders**: Number of customers with alignable subscriptions
 - **Customers affected**: Unique customers who could benefit
-- **Potential monthly savings**: Estimated shipping cost savings
+- **Potential monthly savings**: An estimate, using a fixed $8.99 for each shipment saved. Your own shipping cost may be higher or lower
 - **Detection window**: Your current window setting
 
 Below the stats, you'll see a list of opportunities sorted by potential savings.
 
 Each opportunity shows:
-- Customer name
+- The customer, by ID
 - How many days apart their subscriptions bill
 - Each subscription's next billing date and value
-- Potential savings per order
+- Estimated savings per order
 
 ---
 
@@ -94,7 +102,7 @@ Each opportunity shows:
   </Step>
 </Steps>
 
-All subscriptions will be moved to bill on the selected date. Future orders will ship together, saving on shipping costs.
+The next renewal of each subscription moves to the selected date, and they renew as one order that day. Later renewals combine whenever their dates match. Subscriptions on different schedules, such as one every 30 days and one every 60, meet only on the dates they share, so look at this page again from time to time.
 
 ---
 
@@ -104,10 +112,10 @@ When **Allow customer self-service alignment** is enabled, customers with multip
 
 The banner shows:
 - How many subscriptions they have billing close together
-- Potential savings per order
+- Estimated savings per order
 - A one-click button to align their subscriptions
 
-This empowers customers to optimize their own orders without contacting support.
+Customers can line up their own deliveries without contacting support.
 
 ---
 
