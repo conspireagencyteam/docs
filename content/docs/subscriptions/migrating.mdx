@@ -1,9 +1,18 @@
 ---
-title: "Switch from Recharge to Bonde"
-description: "Move your subscribers from Recharge, Skio, Appstle or another app into Bonde without asking them to sign up again."
+title: "Move subscribers from Recharge to another Shopify app without new sign-ups"
+description: "How to migrate Shopify subscriptions from Recharge, Skio, Appstle or another app to Bonde: what happens to saved payment methods, what carries over, and how to avoid charging anyone twice."
 ---
 
-Bonde imports your existing subscribers so they keep their products, schedule and next charge date. Recharge, Skio and Appstle connect directly with an API key. Bold, Shopify Subscriptions, WooCommerce and any other app import from a CSV file.
+You can move your subscribers from Recharge to another Shopify subscription app without asking them to sign up again. The new app creates a fresh subscription for each person with the same products, price and next charge date, and reuses their saved card where it can. Only subscribers whose card can't be carried over have to do anything: add a payment method.
+
+Bonde does this import for you. Recharge, Skio and Appstle connect directly with an API key. Bold, Shopify Subscriptions, WooCommerce and any other app import from a CSV file.
+
+## What happens to saved payment methods
+
+- **Cards saved in Shopify** (Skio, Appstle, and Recharge stores on Shopify Checkout): the new subscription uses the card already on the customer's Shopify account. Nobody types it in again.
+- **Stripe, Braintree and Authorize.net cards**: Bonde asks Shopify to bring the card over from the gateway, which works when that gateway is connected to Shopify.
+- **PayPal**: carried over from a CSV file that has the billing agreement ids.
+- **No usable card**: the subscription is still created, and you can email those customers a request to add a payment method.
 
 <Note>
 Subscriptions are included in every paid Bonde plan: Pro, Growth, Scale and Enterprise. See [Plans](/docs/getting-started/plans). You can run a migration during the 14-day free trial.
