@@ -20,30 +20,46 @@ The bundle items are visually grouped in the cart and at checkout, showing the s
 ## Setup
 
 <Steps>
-  <Step title="Create subscription plans">
-    First, create selling plans for your bundle's parent product:
+  <Step title="Add plans to the box product">
+    The plans go on the box's parent product, not on the products inside it:
 
     1. Go to **Subscriptions** and click **Manage products**
-    2. Find your Build-A-Box parent product
-    3. Click to configure subscription plans
-    4. Add your desired frequencies (e.g., Every 2 weeks, Every 30 days, Every 60 days)
-    5. Optionally add subscription discounts
-    6. Save the selling plan group
+    2. Open your Build-A-Box parent product
+    3. Add a plan for each frequency you want to offer, with its discount
+
+    Bonde adds the same plans to every product in the box, so the whole box can be sold on subscription. You do not need to add them one by one.
 
     ![The Create Subscription Plan form: delivery frequency, plan name, discount, introductory offer and free shipping.](/docs/subscriptions/create-plan.png)
   </Step>
-  <Step title="Verify widget display">
-    The Build-A-Box widget automatically detects when subscription plans are available and shows a subscription toggle.
+  <Step title="Find Subscribe & Save in the box">
+    The **Build-A-Box** block shows **Subscribe & Save** as soon as the parent product has a plan. There is no setting to turn on. Where it appears depends on the block's **Layout** setting:
 
-    When the parent product has selling plans:
-    - A "Subscribe & Save" toggle appears in the widget
-    - Customers can switch between one-time purchase and subscription
-    - Available frequencies are shown in a dropdown
-    - Any subscription discount is displayed
+    - **Classic (sidebar)**: always visible in the sidebar, above the totals.
+    - **Modern (sticky bar)**: inside the **Your box** panel. Click **Your box** in the bar at the bottom to open it.
 
-    No additional configuration is required in the widget settings.
+    ![The sidebar of a box in the Classic layout: One time purchase at $51.29, Subscribe & Save set to every 2 months, then the 10% and 15% discounts and a total of $43.60.](/docs/subscriptions/box-subscribe-classic.png)
+
+    ![The Your box panel open above the bottom bar in the Modern layout: the three products in the box, One time purchase, and Subscribe & Save set to every 2 months.](/docs/subscriptions/box-subscribe-modern.png)
+  </Step>
+  <Step title="Leave the Subscription Widget off this template">
+    The **Subscription Widget** block is for regular product pages. It does not control the box, and in the theme editor it shows sample plans, so choosing a frequency there does not change what the box adds to the cart. If it is on your box template, remove it.
+  </Step>
+  <Step title="Test the box">
+    Preview your theme and open the box product. Fill the box, choose **Subscribe & Save** inside the box, and add it to the cart. Every item should show the frequency you chose. You can test while the parent product is still a draft.
   </Step>
 </Steps>
+
+## How the discounts combine
+
+The box discount comes off first. The subscription discount then applies to what is left.
+
+For example, a $30 box with 10% off for a full box and 15% off for subscribing:
+
+| | Price |
+|---|---|
+| Products in the box | $30.00 |
+| After the 10% box discount | $27.00 |
+| After the 15% subscription discount | **$22.95** |
 
 ---
 
@@ -115,15 +131,17 @@ They'll appear as a consolidation opportunity. Aligning these orders means:
 
 ## Troubleshooting
 
-**Subscription toggle not appearing?**
-- Verify selling plans are created for the parent product
-- Check that the selling plan group is active
-- Ensure the subscription widget is installed on your theme
+**Subscribe & Save does not appear in the box?**
+- With the **Modern** layout, click **Your box** in the bottom bar. The option is inside that panel.
+- Open the parent product under **Subscriptions > Manage products** and check that it has at least one plan.
+- Check that the Bonde app embed is on under **Online Store > Themes > Customize > App embeds**.
 
-**Bundle items not grouped in cart?**
-- The cart sidebar widget must be installed and enabled
-- Items should show the subscription frequency in the group header
+**You chose a frequency, but the cart shows a one-time box?**
+- Choose the frequency inside the box itself. The **Subscription Widget** block does not control the box, so remove it from the box template.
 
-**Subscription not created at checkout?**
-- Ensure the selling plan ID is being passed with cart items
-- Check browser console for any JavaScript errors
+**The same frequency is listed more than once on a product page?**
+- Check whether another subscription app also has plans on the product. Bonde shows only its own plans once a product has them, but your theme or the other app can still show the others.
+- If your theme has its own subscription picker, remove it from the product template and use the **Subscription Widget** block instead.
+
+**Bundle items not grouped in the cart?**
+- Items are grouped in the Bonde [sidebar cart](/docs/sidebar-cart). Check that it is turned on. Your theme's own cart may list them separately.
