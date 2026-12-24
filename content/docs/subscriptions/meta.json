@@ -11,6 +11,7 @@
     "journeys",
     "retention",
     "failed-payments",
+    "card-expiring-emails",
     "store-credit-renewals",
     "managing-contracts",
     "bundle-subscriptions",
