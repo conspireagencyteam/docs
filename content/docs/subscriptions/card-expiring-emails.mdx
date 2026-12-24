@@ -1,0 +1,57 @@
+---
+title: "Email Shopify subscribers before their card expires"
+description: "Bonde, the Shopify subscription app, emails a subscriber when the credit card on their subscription is about to expire, before the renewal it would break. When it sends, who gets it, how to turn it on, and what it does not cover."
+---
+
+Bonde is a Shopify subscription app that emails customers before their card expires. Every Monday it checks the subscriptions due to renew in the next 45 days, and when Shopify marks the credit card on one as about to expire, the customer gets a **Card expiring** email asking them to update it, so they can replace the card before a renewal fails on it.
+
+The email is off until you turn it on, and it covers credit cards. Shop Pay and PayPal subscribers do not get it today.
+
+## Turn it on
+
+<Steps>
+  <Step title="Verify your sending domain">
+    The email comes from your own address, so Bonde needs a verified domain first. See [Domain verification](/docs/emails/domain-setup).
+  </Step>
+  <Step title="Open the template">
+    In the Bonde app, go to **Subscriptions**, click **Email templates**, and open **Card expiring** on the **Customer** tab.
+  </Step>
+  <Step title="Edit it if you like">
+    The default subject is "Your payment method is expiring soon". You can change the subject and the message, and send yourself a test. See [Customize subscription email templates](/docs/emails/templates).
+  </Step>
+  <Step title="Activate it">
+    Set the template to active and save. The next Monday check uses it.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: Email templates, Customer tab, with Card expiring in the list */}
+{/* SCREENSHOT: the Card expiring template open and set to active */}
+
+## Who gets the email, and when
+
+| | |
+|---|---|
+| **When** | Mondays, for active subscriptions with a renewal in the next 45 days |
+| **Which cards** | Credit cards that Shopify marks as expiring soon |
+| **How often** | Once per card and expiry date. A customer with three subscriptions on one card gets one email, not three |
+| **Language** | English, French or Spanish, from the customer's language in Shopify, unless you edited the template. An edited template is sent as you wrote it |
+
+Paused and cancelled subscriptions are left out.
+
+## How the customer updates the card
+
+The button in the email opens the customer's account on your store. In the [customer portal](/docs/subscriptions/customer-portal), **Update payment** sends them a secure link from Shopify to replace the card on file. Their subscription, dates and discount stay as they were.
+
+## If the card runs out anyway
+
+Some customers will not act on an email. When the renewal is declined, Bonde retries it on the schedule you set and sends the **Card declined** email. After the last attempt it pauses or cancels the subscription, whichever you chose. Set that up in [Recover failed subscription payments](/docs/subscriptions/failed-payments).
+
+## What Shopify's own app does
+
+Shopify's help pages for its free Shopify Subscriptions app describe a notification to the customer when every retry of a failed payment has failed. They do not mention an email before a card expires ([app settings](https://help.shopify.com/en/manual/products/purchase-options/subscriptions/shopify-subscriptions/manage-subscriptions/manage-app-settings), read December 24, 2026).
+
+## Related
+
+- [Recover failed subscription payments](/docs/subscriptions/failed-payments)
+- [Every email Bonde sends to subscribers](/docs/emails/notifications)
+- [Bonde plans and pricing](/docs/getting-started/plans)
