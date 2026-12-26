@@ -1,0 +1,70 @@
+---
+title: "How do I replace a discontinued product in all my active Shopify subscriptions?"
+description: "In Bonde, one action swaps a discontinued product for its replacement in every active and paused subscription that has it. How to do it, what happens to the price, and what Shopify's own app does."
+---
+
+In Bonde, go to **Subscriptions > Contracts** and click **Replace a product everywhere**. Choose the variant you are discontinuing and the one that replaces it, check how many subscriptions it is in, and confirm. Bonde swaps it in every active and paused subscription that has it, so you don't open them one by one.
+
+In the free Shopify Subscriptions app, you edit the products one contract at a time: open the contract, click the edit icon under **Subscription details**, change the product and save ([Managing subscription contracts](https://help.shopify.com/en/manual/products/purchase-options/subscriptions/shopify-subscriptions/manage-subscriptions/manage-contracts), read December 26, 2026). You can filter the list by product to find them. That works well for a handful of subscriptions.
+
+<Note>
+Bonde is our app. Other subscription apps have bulk swaps too, including [Skio](https://help.skio.com/docs/how-to-swap-a-deleted-product-variant-in-existing-subscriptions-with-bulk-operations) and [Subi](https://help.subi.co/en/articles/17565558-what-happens-to-a-subscription-when-its-product-is-deleted-or-replaced-in-shopify). If you already use one of them, start with its guide (both read December 26, 2026).
+</Note>
+
+## Before you start
+
+- **Keep the old product in Shopify until the swap is done.** You choose it from your product list, so it needs to be there.
+- **Compare the prices.** Each subscription moves to the new variant's current price, less that subscription's own plan discount. If the replacement costs more, your customers pay more.
+- **Tell your customers first.** Say what is changing, when, and what the new price is. Give them time to skip, swap or cancel from their [customer portal](/docs/subscriptions/customer-portal).
+
+## Replace the product
+
+<Steps>
+  <Step title="Open your subscriptions">
+    In the Bonde app, go to **Subscriptions > Contracts**.
+  </Step>
+  <Step title="Start the replacement">
+    Click **Replace a product everywhere**.
+
+    {/* SCREENSHOT: the Contracts page with the Replace a product everywhere button */}
+  </Step>
+  <Step title="Choose both variants">
+    Under **Replace**, click **Choose variant** and select the one you are discontinuing. Under **With**, select its replacement.
+  </Step>
+  <Step title="Check the count">
+    Bonde shows how many subscriptions have the product, and how many of those are active and paused.
+
+    {/* SCREENSHOT: the replace dialog with both variants chosen and the count of subscriptions */}
+  </Step>
+  <Step title="Confirm">
+    Click the **Replace** button. The swap runs in the background, and a banner at the top of the page shows its progress.
+
+    {/* SCREENSHOT: the banner after a finished replacement, with the number changed */}
+  </Step>
+</Steps>
+
+The replacement works on one variant at a time. If the product comes in three sizes, run it once for each size.
+
+<Warning>
+One run changes up to 500 subscriptions, even when the count shown is higher. If the product is in more than 500, run the same replacement again when the first one finishes. It picks up the ones that are left.
+</Warning>
+
+## What changes on each subscription
+
+- **The product.** The old variant is swapped for the new one. The quantity stays the same.
+- **The price.** The new variant's current price, with the subscription's plan discount applied. A subscriber still in an introductory discount keeps it.
+- **The activity log.** Each subscription records the swap, so your team can see when it happened.
+
+Cancelled subscriptions are not touched. If a subscription can't be changed, the banner shows its number and the reason, so you can fix it by hand.
+
+## Replace it for some customers only
+
+To offer different replacements to different customers, select their subscriptions in the **Contracts** list and choose **Swap product**. This changes the first product on each subscription you selected, so check any that hold more than one product.
+
+For a single customer, open the subscription and click **Swap product** next to the item. See [managing contracts](/docs/subscriptions/managing-contracts#swap-products).
+
+## After the swap
+
+Open two or three of the changed subscriptions and check the product, the price and the next billing date. Then take the old product off sale in Shopify, and remove it from your subscription plans so nobody new subscribes to it.
+
+Replacing products in bulk is part of subscriptions, which are on Bonde's paid plans. See [plans and pricing](/docs/getting-started/plans).
