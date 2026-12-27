@@ -58,6 +58,7 @@ const PRICING_LEAD: Record<string, string> = {
 /** Articles that answer a question about this module, in the order shown. A slug with no article is skipped. */
 const RELATED_ARTICLES: Record<string, string[]> = {
   subscriptions: [
+    "does-shopify-have-its-own-subscription-app",
     "best-recharge-alternatives-shopify-subscriptions",
     "shopify-subscription-apps-no-transaction-fees",
     "shopify-subscription-customer-portal-skip-swap-pause",
