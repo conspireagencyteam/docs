@@ -5,8 +5,9 @@ One Next.js (App Router) project serving both the Bonde marketing site
 docs.getbonde.com). Docs are [Fumadocs](https://fumadocs.dev); the marketing
 pages are plain React + CSS ported from the Shopify Horizon theme that used to
 run getbonde.com (theme source kept in the Bonde app repo under `horizon/`).
-Matches the other Conspire marketing/docs sites (`trade/marketing-site`,
-`wishlist/marketing-site`). Docs migrated from Mintlify in August 2026; the
+Same docs stack as the Conspire apps' docs site (`shopifyapps/goat-apps-site`);
+unlike those apps, whose landing pages moved onto the Conspire Shopify store
+on 2026-10-07, Bonde keeps marketing and docs together on its own site here. Docs migrated from Mintlify in August 2026; the
 marketing site moved off Shopify in September 2026 so the store could close.
 
 ## Layout

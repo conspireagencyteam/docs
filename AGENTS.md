@@ -50,9 +50,21 @@ description: Documentation for Bonde, the all-in-one Shopify app for bundles, su
 - Don't include implementation details or code references
 - Focus on how to use features, not how they work internally
 
+<<<<<<< ours
 ## Finished work gets merged, not parked
 
 - Finished, verified work lands on `main` in the same session. If it went through a PR, the session that opened the PR merges it once the checks pass (`gh pr merge --squash --delete-branch`), confirms the deploy and removes its worktree. A PR is never left for Danny to merge (2026-11-03: "if a fix is ready it gets merged automatically").
 - Only four things stay open for him: anything that starts spend, anything sent to a client or prospect, a DB schema change, a secret. The PR body says which one.
 - A PR that will not merge is closed with a one-line reason. Open PRs go stale, conflict and hide what is live (2026-11-05: more than a dozen were sitting across the Conspire repos).
 - Before ending a session, `gh pr list --author @me` shows nothing of yours open here except those four cases. Before starting, look at what is already open and finish or close what is yours to finish.
+=======
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+>>>>>>> theirs
