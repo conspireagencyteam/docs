@@ -1,9 +1,13 @@
 ---
-title: "Loyalty overview"
-description: "Reward customers with store credit and run a referral program with Bonde."
+title: "Shopify loyalty program that rewards customers with store credit"
+description: "Give Shopify customers store credit automatically for orders, subscriptions and referrals, instead of points. How Shopify store credit works, its limits, and how to set it up with Bonde."
 ---
 
-Bonde includes a complete loyalty and rewards system that helps you retain customers and drive repeat purchases. Reward your customers with store credit for purchases, subscriptions, and referrals.
+To run a Shopify loyalty program that rewards customers with store credit, you need an app that issues the credit for you. Shopify has store credit built in, but on its own you add it to a customer by hand or give it as a refund. Bonde adds it automatically when a customer places an order, starts or renews a subscription, or refers a friend.
+
+There are no points to convert. A customer who earns 5% back on $100 of products gets $5 of Shopify store credit, and spends it at your checkout like money.
+
+Bonde has no points and no VIP tiers. If you want those, see our comparison of [Shopify loyalty apps that reward with store credit](/articles/shopify-loyalty-program-store-credit), which covers the other apps and who each one suits.
 
 <Note>
   Loyalty and referrals are part of the Bonde Pro plan. If your store leaves Pro, store credit your customers already earned stays theirs to spend at checkout. New credit stops being issued, referrals stop earning rewards, and the loyalty and referral widgets show nothing new to join. Move back to Pro and your programs run again as they were.
@@ -15,13 +19,13 @@ Bonde includes a complete loyalty and rewards system that helps you retain custo
 
 Create automated reward programs that issue store credit when customers take specific actions:
 
-- **Order rewards**: Earn credit on every purchase
+- **Order rewards**: Earn credit on every purchase, as a percentage of the order or a fixed amount
 - **Product-specific rewards**: Bonus credit for buying specific products or collections
 - **Subscription rewards**: Reward customers for starting or renewing subscriptions
 - **Milestone rewards**: Celebrate subscription anniversaries
 - **Win-back rewards**: Incentivize returning customers
 
-Rewards are issued as Shopify store credit, which customers can use on future purchases.
+Rewards are issued as Shopify store credit, which customers can use on future purchases. You can set an expiry for the credit and limit how much one customer earns. [Set up a rewards program](/docs/loyalty/rewards)
 
 ![The Loyalty page with program stats, the program list and the Referral Program, Analytics, Settings and Create program buttons.](/docs/loyalty/programs-list.png)
 
@@ -52,18 +56,21 @@ Bonde uses Shopify's native store credit system. When a reward is issued:
 3. They can apply store credit to reduce their order total
 4. Any remaining credit stays in their account for future purchases
 
-<Note>
-Store credit is tied to the customer's account, so they need to be logged in to see and use it.
-</Note>
+### Where customers can spend it
+
+These are Shopify's own rules for store credit, whichever app issues it ([Shopify's store credit help page](https://help.shopify.com/en/manual/customers/store-credit), read December 28, 2026):
+
+- **Online checkout**, when the customer is signed in to their customer account or uses Shop Pay, and **Shopify POS**. It doesn't work on other sales channels.
+- **The first payment of a subscription, but not the renewals.** Bonde fills this gap: it can [apply store credit to subscription renewals](/docs/subscriptions/store-credit-renewals).
+- **Not on draft orders**, and not by B2B stores.
+- **The balance in the checkout currency only.** Customers can't choose to use part of it.
 
 ---
 
 ## Requirements
 
-To use loyalty features, your Shopify plan must support:
-
-- **Store credit**: Available on Shopify Plus and some other plans
-- **Customer accounts**: Customers must be logged in to earn and use rewards
+- **Bonde Pro or higher.** Loyalty isn't on the Free plan. See [plans and prices](/docs/getting-started/plans).
+- **Shopify's customer accounts.** Store credit doesn't work with legacy customer accounts. Shopify turns it on by default; you can check it under **Settings > Customer accounts**.
 
 ---
 
