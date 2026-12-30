@@ -66,7 +66,7 @@ const RELATED_ARTICLES: Record<string, string[]> = {
     "shopify-build-a-box-subscription-apps",
     "shopify-app-bundles-subscriptions-upsells-in-one",
   ],
-  bundles: ["shopify-build-a-box-subscription-apps", "shopify-app-bundles-subscriptions-upsells-in-one"],
+  bundles: ["best-shopify-bundle-apps-free-plan", "shopify-build-a-box-subscription-apps", "shopify-app-bundles-subscriptions-upsells-in-one"],
   upsells: ["shopify-app-bundles-subscriptions-upsells-in-one"],
   loyalty: ["shopify-loyalty-program-store-credit", "shopify-app-bundles-subscriptions-upsells-in-one"],
 };
@@ -87,6 +87,8 @@ const RELATED_INTRO: Record<string, React.ReactNode> = {
   bundles: (
     <>
       Comparing bundle apps? See the{" "}
+      <Link href="/articles/best-shopify-bundle-apps-free-plan">best Shopify bundle apps in 2026</Link> and what each free
+      plan includes, the{" "}
       <Link href="/articles/shopify-build-a-box-subscription-apps">build-a-box subscription apps compared</Link> and{" "}
       <Link href="/articles/shopify-app-bundles-subscriptions-upsells-in-one">
         one app for bundles, subscriptions and upsells
