@@ -1,9 +1,11 @@
 ---
-title: "Post-purchase upsells"
-description: "Configure one-click upsells that appear right after checkout."
+title: "How to add a post-purchase upsell to Shopify"
+description: "Shopify needs an app for its post-purchase page. Set one up with Bonde: choose the app in Settings > Checkout, create the upsell, set its conditions, and see when Shopify does not show the page."
 ---
 
-Post-purchase upsells appear immediately after a customer completes checkout, before the order confirmation page. Customers can add products to their order with a single click without re-entering payment information.
+To add a post-purchase upsell to a Shopify store you need an app: Shopify has the page, and an app fills it. With [Bonde Subscriptions & Bundles](https://apps.shopify.com/bonde-subscription-upsells), our app, you choose Bonde under **Settings > Checkout > Post-purchase page**, then create a **Post-Purchase** upsell in the app. Upsells are on Bonde's Free plan.
+
+The offer appears after the customer has paid and before the thank you page. They add a product to the order with one click, without entering their payment details again. Shopify supports post-purchase apps on the Basic plan and higher ([Checkout apps](https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations/checkout-apps), read December 31, 2026).
 
 ## How it works
 
@@ -67,14 +69,30 @@ These settings are on the upsell's edit page:
 - **Page headline**: the line at the top of the page. Leave blank to use "Add these to your order", or "Add the (product name) to your order" for a single product.
 - **Line under the headline**: leave blank to use "Ships with your order. One click, no need to re-enter payment." Write your own if your products do not ship, for example digital downloads.
 - **Let shoppers choose a quantity**: shows a quantity picker (1 to 5) on each product. Turn it off to add each product once.
+- **Match purchased option (optional)**: offers only the variants whose option has the same value as the product just bought, for example the same size. The customer picks from the remaining options.
+- **Eligibility URL (optional)**: for stores with a developer. Bonde sends the order's lines to your https address, which answers whether to show the offer. If it returns an error or takes longer than 3 seconds, the offer is hidden.
 
 Change a setting, then click **Save**.
+
+## When Shopify does not show the page
+
+Some orders go straight to the thank you page, whichever app you use. Shopify lists these cases ([About product offers](https://shopify.dev/docs/apps/build/checkout/product-offers/post-purchase), read December 31, 2026):
+
+- The customer paid with a wallet or an installment service, such as Apple Pay, Google Pay, Amazon Pay, Klarna, Affirm or Afterpay.
+- The customer paid with a gift card, or with anything other than a credit card.
+- The customer checked out in a currency other than your store's default, or the order has duties.
+- The order is for local delivery.
+- The order is under $0.50.
+- The order came from a sales channel other than your online store.
+
+So expect the offer on some of your orders, not all of them. To reach the others, add an upsell to the [product page](/docs/upsells/product-page) or the [cart](/docs/upsells/cart).
 
 ## Troubleshooting
 
 **Upsell not showing?**
 - Verify Bonde is selected under **Settings > Checkout > Post-purchase page**
 - Check that trigger conditions match the test order
+- Pay for the test order by credit card, in your store's default currency: [Shopify skips the page](#when-shopify-does-not-show-the-page) for wallets and other currencies
 - Ensure the upsell is set to "Active"
 - If another post-purchase upsell also matches, the one with the higher priority shows instead
 - Test on a real checkout (not preview mode)
