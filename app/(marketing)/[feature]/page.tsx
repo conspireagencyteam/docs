@@ -58,6 +58,7 @@ const PRICING_LEAD: Record<string, string> = {
 /** Articles that answer a question about this module, in the order shown. A slug with no article is skipped. */
 const RELATED_ARTICLES: Record<string, string[]> = {
   subscriptions: [
+    "best-shopify-subscription-app",
     "does-shopify-have-its-own-subscription-app",
     "best-recharge-alternatives-shopify-subscriptions",
     "shopify-subscription-apps-no-transaction-fees",
@@ -75,7 +76,9 @@ const RELATED_ARTICLES: Record<string, string[]> = {
 const RELATED_INTRO: Record<string, React.ReactNode> = {
   subscriptions: (
     <>
-      Choosing a subscription app in 2026? Read the{" "}
+      Choosing a subscription app? Start with{" "}
+      <Link href="/articles/best-shopify-subscription-app">the best Shopify subscription app for each kind of store</Link>,
+      then read the{" "}
       <Link href="/articles/best-recharge-alternatives-shopify-subscriptions">best Recharge alternatives for Shopify</Link>{" "}
       with their pricing and fees, the{" "}
       <Link href="/articles/shopify-subscription-apps-no-transaction-fees">subscription apps with no transaction fees</Link>, or
